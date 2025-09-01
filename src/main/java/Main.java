@@ -40,6 +40,7 @@ public class Main {
                 5 - Sair.\n
                 Resposta:  
                 """;
+
         String str2 = """
                  1 - Cadastrar cliente e conta.\n
                  2 - Listar clientes e listar contas.\n
@@ -158,8 +159,9 @@ public class Main {
 
                         } else {
                             Integer cont = Integer.parseInt(conta);
-                            Clientes cliente = clientes.get(cont);
-                            String descricao = "cliente " + i + ":\n" +
+                            Clientes cliente = clientes.get(cont-12);
+                            while (true) {
+                            String descricao = "\ncliente " + i + ":\n" +
                                     "  Nome: " + cliente.getNome() + "\n" +
                                     "  Agência " + cliente.Conta.getAgencia() + "\n" +
                                     "  Número da Conta: " + cliente.Conta.getNumero() + "\n" +
@@ -168,30 +170,74 @@ public class Main {
 
                             String tarefa = System.console().readLine(str);
 
-                            if(tarefa.equals("1")){
-                                Float saque = Float.parseFloat(System.console().readLine("Digite o valor: "));
-                                cliente.Conta.saque(saque);
-
+                            if (tarefa.equals("1")) {
+                                Boolean verSaq = true;
+                                while (verSaq) {
+                                    try {
+                                        String cpf = System.console().readLine("Comfirme o CPF");
+                                        if (cliente.getCPF().equals(cpf)) {
+                                            Float saque = Float.parseFloat(System.console().readLine("Digite o valor: "));
+                                            cliente.Conta.saque(saque);
+                                            verSaq = false;
+                                        } else {
+                                            String ver = System.console().readLine("CPF invalido!\n" +
+                                                    "1 - Tentar novamente\n" +
+                                                    "2 - Voltar\n.");
+                                            if (ver.equals("2")) {
+                                                verSaq = false;
+                                            }
+                                        }
+                                    } catch (NumberFormatException e) {
+                                        System.out.println("Digite um valor valido!");
+                                    }
+                                }
                             } else if (tarefa.equals("2")) {
-                                Float deposito = Float.parseFloat(System.console().readLine("Digite o valor: "));
+                                Boolean verDep = true;
+                                while (verDep) {
+                                    try {
+                                        String cpf = System.console().readLine("Comfirme o CPF");
+                                        if (cliente.getCPF().equals(cpf)) {
+                                            Float deposito = Float.parseFloat(System.console().readLine("Digite o valor: "));
+                                            cliente.Conta.deposito(deposito);
+                                            verDep = false;
+                                        } else {
+                                            String ver = System.console().readLine("CPF invalido!\n" +
+                                                    "1 - Tentar novamente\n" +
+                                                    "2 - Voltar\n.");
+                                            if (ver.equals("2")) {
+                                                verDep = false;
+                                            }
+                                        }
 
-                                cliente.Conta.deposito(deposito);
-
+                                    } catch (NumberFormatException e) {
+                                        System.out.println("Digite um valor valido!");
+                                    }
+                                }
                             } else if (tarefa.equals("3")) {
                                 String numero = System.console().readLine("Digite o número do cartão: ");
                                 String tipo = System.console().readLine("Digite o tipo de cartão: ");
-                                String dataS = System.console().readLine("Digite a data de validade: ");
-                                LocalDate data = LocalDate.parse(dataS,formato);
+                                Boolean verData = true;
+                                while (verData) {
+                                    try {
+                                        String dataS = System.console().readLine("Digite a data de validade (dd-MM-yyyy): ");
+                                        LocalDate data = LocalDate.parse(dataS, formato);
+                                        if (data.isAfter(LocalDate.now())) {
+                                            verData = false;
+                                            cliente.Conta.criaCartao(numero, tipo, "ATIVO", data);
 
-                                cliente.Conta.criaCartao(numero, tipo, "ATIVO", data);
-
+                                        } else {
+                                            System.out.println("Digite um data valida");
+                                        }
+                                    } catch (DateTimeParseException e) {
+                                        System.out.println("Digite um formato valido.");
+                                    }
+                                }
+                                System.out.println("Cartão Criado!");
                             } else if (tarefa.equals("4")) {
                                 cliente.Conta.listarMovimento();
 
-                            } else {
-                                System.out.println("Sainda para tela principal\n");
                             }
-
+                        }
                         }
 
                 } else

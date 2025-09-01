@@ -58,6 +58,7 @@ public class Cartao {
 
     public Boolean cancelaCartao(String cancelar){
         if (cancelar.equals("Sim")) {
+            Status = "Cancelado";
             return true;
         }
         return false;

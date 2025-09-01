@@ -32,8 +32,8 @@ public class ContaCorrente {
         if  (index < Cartoes.size()) {
             String confirmacao = System.console().readLine("Tem certeza que deseja cancelar o cartão " + index + "Número " + Cartoes.get(index).getNumeroCartao() + "? (Sim/Não");
             if (Cartoes.get(index).cancelaCartao(confirmacao)) {
-                Cartoes.remove(index);
-                return  "Cartão remocido com sucesso";
+
+                return  "Cartão cancelado com sucesso";
             }
             return "Cartão não sera cancelado";
         }
@@ -53,7 +53,7 @@ public class ContaCorrente {
     public Float getSaldo() { return Saldo; }
 
     public void saque(float valor){
-        if (valor >= Saldo) {
+        if (valor <= Saldo) {
             Saldo -= valor;
         } else {
             System.out.println("Saldo insuficiente.");
