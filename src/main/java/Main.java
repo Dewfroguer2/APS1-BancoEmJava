@@ -169,14 +169,25 @@ public class Main {
                             String tarefa = System.console().readLine(str);
 
                             if(tarefa.equals("1")){
+                                Float saque = Float.parseFloat(System.console().readLine("Digite o valor: "));
+                                cliente.Conta.saque(saque);
 
-                                cliente.Conta.saque();
                             } else if (tarefa.equals("2")) {
-                                cliente.Conta.deposito();
+                                Float deposito = Float.parseFloat(System.console().readLine("Digite o valor: "));
+
+                                cliente.Conta.deposito(deposito);
+
                             } else if (tarefa.equals("3")) {
-                                cliente.Conta.criaCartao();
+                                String numero = System.console().readLine("Digite o número do cartão: ");
+                                String tipo = System.console().readLine("Digite o tipo de cartão: ");
+                                String dataS = System.console().readLine("Digite a data de validade: ");
+                                LocalDate data = LocalDate.parse(dataS,formato);
+
+                                cliente.Conta.criaCartao(numero, tipo, "ATIVO", data);
+
                             } else if (tarefa.equals("4")) {
                                 cliente.Conta.listarMovimento();
+
                             } else {
                                 System.out.println("Sainda para tela principal\n");
                             }
